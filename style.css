@@ -1,0 +1,655 @@
+:root{
+  --bg:#FAF5EF;
+  --bg-alt:#F1E6DA;
+
+  --text:#2B1E18;
+  --title:#6B4A3A;
+
+  --cta:#D8B07A;
+  --cta-hover:#9A6B4F;
+
+  --white:#ffffff;
+
+  --shadow:rgba(43,30,24,0.12);
+}
+
+/* =========================
+   RESET
+========================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins', sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.15;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.container{
+  width:90%;
+  max-width:1100px;
+  margin:auto;
+}
+
+/* =========================
+   IMAGENS
+========================= */
+img{
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:18px;
+}
+
+/* =========================
+   NAV (HEADER LIMPO)
+========================= */
+.nav{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1000;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:14px 10%;
+
+  background:rgba(250,245,239,0.85);
+  backdrop-filter:blur(10px);
+
+  border-bottom:1px solid rgba(0,0,0,0.06);
+
+  transition:all .3s ease;
+}
+
+.nav.scrolled{
+  background:rgba(107,74,58,0.95);
+  box-shadow:0 8px 24px rgba(43,30,24,0.12);
+  padding:12px 10%;
+}
+
+/* LOGO */
+.logo img{
+  height:48px;  
+  width:auto;
+  object-fit:contain;
+  border-radius:0 !important;
+}
+
+.nav.scrolled .logo img{
+  filter:brightness(0) invert(1);
+}
+
+/* =========================
+   MENU
+========================= */
+
+.menu{
+  display:flex;
+  gap:30px;
+  list-style:none;
+}
+
+.menu a{
+  text-decoration:none;
+  color:var(--title);
+
+  font-size:15px;
+  font-weight:500;
+
+  transition:all .3s ease;
+}
+
+.nav.scrolled .menu a{
+  color:#ffffff;
+}
+
+.menu a:hover{
+  color:var(--cta);
+}
+
+.nav.scrolled .menu a:hover{
+  color:#E7D6C4;
+}
+
+/* =========================
+   HERO (EVITA HEADER “ENORME”)
+========================= */
+.hero{
+  padding:90px 0 80px; 
+  background:var(--bg);
+}
+
+
+.hero-container{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+
+  gap:80px;
+
+  align-items:center;
+
+  max-width:1100px;
+  margin:0 auto;
+}
+
+.hero-text{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+
+.hero-text p{
+  max-width:520px;
+  text-align:left;
+  font-size:17px;
+  margin-bottom:10px;
+  line-height:1.15;
+}
+
+header.hero{
+  margin-top:0;
+}
+
+/* =========================
+   TITULOS
+========================= */
+h1{
+  font-size:54px;
+  font-family:'Cormorant Garamond', serif;
+  max-width:600px;
+  text-align:left;
+  line-height:1.00;
+  margin:12px 0 18px;
+  color:var(--title);
+}
+
+.title{
+  text-align:center;
+  font-size:42px;
+  font-family:'Cormorant Garamond', serif;
+  margin-bottom:50px;
+  color:var(--title);
+}
+
+.title-left{
+  font-size:48px;
+  font-family:'Cormorant Garamond', serif;
+  line-height:1.05;
+  margin:12px 0 18px;
+  color:var(--title);
+  max-width:600px;
+}
+
+
+/* =========================
+   SEÇÕES (ALTERNADAS)
+========================= */
+.section{
+  padding:120px 0;
+  background:var(--bg);
+}
+
+.section.light{
+  background:var(--bg-alt);
+}
+
+/* =========================
+   TAG
+========================= */
+.tag{
+  display:inline-block;
+  padding:6px 14px;
+  font-size:20px;
+  font-weight:500;
+  letter-spacing:.5px;
+
+  color:var(--title);
+
+  border-left:3px solid var(--cta);
+}
+
+/* =========================
+   BOTÃO
+========================= */
+.btn{
+  background:var(--cta);
+  color:var(--text);
+
+  padding:12px 22px;
+  border-radius:10px;
+
+  font-family:'inter', serif;
+  font-size:18x;
+  font-weight:500;
+
+  text-decoration:none;
+  display:inline-block;
+
+  transition:all .3s ease;
+  margin-top:20px;
+}
+
+.btn:hover{
+  background:#E7D6C4;
+  color:#6B4A3A;
+  transform:translateY(-3px);
+  box-shadow:0 12px 24px var(--shadow);
+}
+
+/* =========================
+   CARDS
+========================= */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.card{
+  background:var(--white);
+  padding:22px;
+  border-radius:16px;
+
+  border:1px solid rgba(0,0,0,0.06);
+  box-shadow:0 8px 20px var(--shadow);
+
+  transition:all .3s ease;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 18px 35px var(--shadow);
+}
+
+/* =========================
+   INFO CARDS (CONDIÇÕES)
+========================= */
+.info-card{
+  position:relative;
+  height:120px;
+
+  background:var(--white);
+  border-radius:16px;
+
+  box-shadow:0 8px 20px var(--shadow);
+  overflow:hidden;
+
+  transition:all .3s ease;
+}
+
+.info-card:hover{
+  transform:translateY(-4px);
+}
+
+.info-front,
+.info-back{
+  position:absolute;
+  inset:0;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  padding:15px;
+  text-align:center;
+}
+
+.info-front{
+  font-weight:600;
+  color:var(--title);
+  font-size:16px;
+}
+
+.info-back{
+  font-size:13px;
+  opacity:0;
+  transform:translateY(6px);
+  transition:all .3s ease;
+}
+
+.info-card:hover .info-front{
+  opacity:0;
+}
+
+.info-card:hover .info-back{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* =========================
+   ABOUT
+========================= */
+.about{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:center;
+}
+
+.about div:last-child{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+
+.about p{
+  max-width:520px;
+  font-size:17px;
+  line-height:0.9 !important;
+  margin-bottom:10px;
+}
+
+.hero-image img,
+.about img{
+  width:100%;
+
+  max-width:420px;
+
+  height:520px;
+
+  object-fit:cover;
+}
+
+/* =========================
+   REVIEWS
+========================= */
+.reviews-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.review-card{
+  background:var(--white);
+  padding:25px;
+  border-radius:18px;
+
+  box-shadow:0 8px 20px var(--shadow);
+  transition:all .3s ease;
+}
+
+.review-card:hover{
+  transform:translateY(-6px);
+}
+
+.stars{
+  color:var(--cta);
+  margin-bottom:10px;
+}
+
+.reviews-button{
+  display:flex;
+  justify-content:center;
+  margin-top:40px;
+}
+
+/* =========================
+   FAQ (ACCORDION)
+========================= */
+.faq-item{
+  background:var(--white);
+  border-radius:14px;
+  margin-bottom:12px;
+  overflow:hidden;
+
+  border:1px solid rgba(0,0,0,0.06);
+}
+
+.faq-question{
+  width:100%;
+  padding:18px 20px;
+
+  background:none;
+  border:none;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  font-size:16px;
+  color:var(--title);
+
+  cursor:pointer;
+}
+
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition:all .4s ease;
+  padding:0 20px;
+}
+
+.faq-answer p{
+  padding:15px 0;
+}
+
+.faq-item.active .faq-answer{
+  max-height:200px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer{
+  background:var(--title);
+  padding:100px 20px;
+  text-align:center;
+}
+
+footer h2{
+  color:#fff;
+  font-family:'Cormorant Garamond', serif;
+}
+
+.footer-text,
+.footer-info,
+footer small{
+  color:rgba(255,255,255,0.75);
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+@media(max-width:900px){
+
+  /* LOGO */
+  .logo img{
+    height:38px;
+  }
+
+  /* HERO */
+  .hero{
+    padding:100px 0 80px;
+  }
+
+  .hero-container,
+  .about{
+    grid-template-columns:1fr;
+
+    gap:40px;
+
+    align-items:center;
+  }
+
+  /* IMAGEM HERO PRIMEIRO */
+  .hero-image{
+    order:-1;
+  }
+
+  /* IMAGENS */
+  .hero-image img,
+  .about img{
+    width:100%;
+
+    max-width:280px;
+
+    height:340px;
+
+    object-fit:cover;
+
+    margin:auto;
+  }
+
+  /* TEXTOS */
+  .hero-text,
+  .about div:last-child{
+    margin-top:-10px;
+
+    align-items:flex-start;
+  }
+
+  h1,
+  .title-left{
+    font-size:40px;
+
+    line-height:1.05;
+
+    text-align:left;
+  }
+
+  .hero-text p,
+  .about p{
+    text-align:left;
+  }
+
+  /* BOTÃO */
+  .btn{
+    width:100%;
+    text-align:center;
+  }
+
+  /* MENU */
+  .menu{
+    gap:16px;
+  }
+
+  .menu a{
+    font-size:14px;
+  }
+
+  /* CARDS */
+  .cards{
+    grid-template-columns:1fr;
+  }
+
+  .conditions-grid{
+    grid-template-columns:repeat(2,1fr) !important;
+    gap:14px;
+  }
+
+  /* =========================
+   CONDIÇÕES (MOBILE - TAP)
+========================= */
+
+.info-card{
+  height:auto;
+  cursor:pointer;
+}
+
+/* por padrão mobile: esconde texto */
+.info-back{
+  max-height:0;
+  opacity:0;
+  overflow:hidden;
+  transform:translateY(6px);
+  transition:all .3s ease;
+}
+
+/* quando ativo (tap via JS) */
+.info-card.active .info-back{
+  max-height:200px;
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* opcional: animação leve no card */
+.info-card:active{
+  transform:scale(0.98);
+}
+
+  /* REVIEWS */
+  .reviews-grid{
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+
+  .review-card{
+    padding:20px;
+  }
+
+  .review-card p{
+    font-size:14px;
+    line-height:1.6;
+
+    display:-webkit-box;
+    -webkit-line-clamp:6;
+    line-clamp:6;
+
+    -webkit-box-orient:vertical;
+
+    overflow:hidden;
+  }
+
+  /* TITULOS */
+  .title{
+    font-size:32px;
+    margin-bottom:35px;
+  }
+
+}
+
+/* =========================
+   WHATSAPP FLOAT
+========================= */
+
+.whatsapp-float{
+  position:fixed;
+
+  right:20px;
+  bottom:20px;
+
+  width:62px;
+  height:62px;
+
+  background:#6B4A3A;
+
+  border-radius:50%;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  box-shadow:0 10px 30px rgba(0,0,0,0.18);
+
+  z-index:9999;
+
+  transition:all .3s ease;
+}
+
+.whatsapp-float:hover{
+  transform:scale(1.08);
+}
+
+.whatsapp-float img{
+  width:40px;
+  height:40px;
+
+  object-fit:contain;
+
+  filter:brightness(0) invert(1);
+}
